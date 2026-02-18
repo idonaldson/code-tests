@@ -59,7 +59,11 @@ def write_changes_csv(result: ReconciliationResult, path: str) -> None:
                     ]
                 )
             else:
-                delta = change.snap2.quantity - change.snap1.quantity
+                qty_changed = change.change_type in (
+                    ChangeType.QUANTITY_CHANGED,
+                    ChangeType.CHANGED,
+                )
+                delta = change.snap2.quantity - change.snap1.quantity if qty_changed else ""
                 writer.writerow(
                     [
                         change.snap1.sku,
@@ -128,7 +132,8 @@ def _change_to_dict(change: Change) -> dict:
     else:
         entry["snap1_quantity"] = change.snap1.quantity
         entry["snap2_quantity"] = change.snap2.quantity
-        entry["delta"] = change.snap2.quantity - change.snap1.quantity
+        if change.change_type in (ChangeType.QUANTITY_CHANGED, ChangeType.CHANGED):
+            entry["delta"] = change.snap2.quantity - change.snap1.quantity
         entry["snap1_location"] = change.snap1.location
         entry["snap2_location"] = change.snap2.location
         entry["snap1_date"] = change.snap1.counted_date

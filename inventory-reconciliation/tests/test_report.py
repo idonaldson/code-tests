@@ -65,10 +65,15 @@ class TestWriteChangesCsv:
             assert rows[0][0] == "sku"
             assert len(rows) == 7
             assert rows[1][2] == "matched"
+            assert rows[1][5] == ""
             assert rows[2][2] == "quantity_changed"
             assert rows[2][5] == "-10"
             assert rows[3][2] == "removed"
             assert rows[4][2] == "added"
+            assert rows[5][2] == "location_changed"
+            assert rows[5][5] == ""
+            assert rows[6][2] == "changed"
+            assert rows[6][5] == "-20"
         finally:
             os.unlink(path)
 
@@ -212,7 +217,14 @@ class TestBuildDetailedSummary:
         assert loc_change["change_type"] == "location_changed"
         assert loc_change["snap1_location"] == "WH-A"
         assert loc_change["snap2_location"] == "WH-B"
-        assert loc_change["delta"] == 0
+        assert "delta" not in loc_change
+
+    def test_matched_has_no_delta(self):
+        result = _make_result()
+        summary = build_detailed_summary(result)
+        matched = summary["details"]["changes"][0]
+        assert matched["change_type"] == "matched"
+        assert "delta" not in matched
 
     def test_changed_has_all_fields(self):
         result = _make_result()
