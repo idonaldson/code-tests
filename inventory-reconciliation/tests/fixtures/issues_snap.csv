@@ -1,0 +1,5 @@
+sku,product_name,qty,warehouse,updated_at
+SKU005,Connector Cable,480,Warehouse C,2024-01-15
+sku-008, Power Unit Pro,42.0,Warehouse A,01/15/2024
+SKU-010,Widget,100,Warehouse A,2024-01-15
+SKU-010,Widget Dupe,-5,Warehouse B,2024-01-15

@@ -1,0 +1,53 @@
+# Inventory Reconciliation Notes
+## 2026-02-18
+### Assumptions
+1. We can't ask for clarification on the inventory table names.
+2. snapshot_2.csv is a more recent export with update column names. I'm going to assume
+   that the previous snapshot is from an older version of the data model and the inventory table names have been
+   updated.
+
+3. The example data is a small sample set, 70-80 items in each export csv. This could easily be done with Pandas for
+   this specific use case, but if there are larger test datasets this becomes a bottleneck. A better approach would be
+   to use a database like SQLite, Postgres, or MySQL. However, that's way overengineered for this use case. I'm going to
+   use csv streaming, which is part of the standard library and can handle larger test datasets if they exist, and we
+   want to test it.
+
+### Data Issues
+Data issues were immediately found by manually looking at the two csv files.
+- Column names are different between the two csv files.
+- SKU formatting inconsistencies: missing hyphens (`SKU005`, `SKU018`), lowercase (`sku-008`)
+- Whitespace in names (5 occurrences across both snapshots)
+- Float quantities (`70.0`, `80.00`) instead of integers
+- Negative quantity (`-5`) on a duplicate SKU-045 row
+- Duplicate SKU: SKU-045 appears twice in snap2
+- Date format inconsistency: `01/15/2024` instead of ISO `2024-01-15`
+- Name mismatch: `Multimeter Pro` vs `Multimeter Professional` for SKU-045
+
+14 issues total detected and flagged by the tool.
+
+### Approach
+
+My first step was to use plan mode with Claude Code Opus 4.6 and an iterative planning session until the generated plan
+aligned with what I wanted the tooling to produce. With this small of a task I didn't see a need to use a skill agent,
+or any extra bits on top of claude code, this assignment should be straightforward Python and CC can easily handle it.
+
+Architecture is flat modules with pure functions and dataclasses — no class hierarchies. Each normalizer returns a
+`(cleaned_value, list[str])` tuple so issue collection is side-effect free. Schema detection auto-maps column names
+from the CSV header row, so the tool works with either snapshot format without hardcoding.
+
+Key decisions:
+- Normalize at load time — the differ only sees clean data
+- Duplicates: keep all, flag, pick first — never silently discard rows
+- Negatives: flag, don't reject — leave resolution to humans
+- Three output files: `reconciliation.csv`, `data_quality_issues.csv`, `summary.json`
+
+### Results
+
+| Category                       | Count |
+|--------------------------------|-------|
+| Total unique SKUs              | 80    |
+| Matched (no quantity change)   | 2     |
+| Quantity changed               | 71    |
+| Removed (snap1 only)           | 2     |
+| Added (snap2 only)             | 5     |
+| Data quality issues            | 14    |

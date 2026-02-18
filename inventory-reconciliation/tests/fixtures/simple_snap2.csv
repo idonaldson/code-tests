@@ -1,0 +1,3 @@
+sku,product_name,qty,warehouse,updated_at
+SKU-001,Widget A,90,Warehouse A,2024-01-15
+SKU-003,Widget C,30,Warehouse A,2024-01-15

@@ -1,0 +1,15 @@
+source,line_number,field,issue,raw_value,resolved_value
+snap1,36,name,whitespace in name: 'Cable Ties 100pk ',Cable Ties 100pk ,Cable Ties 100pk
+snap1,53,name,whitespace in name: ' Compressed Air Can', Compressed Air Can,Compressed Air Can
+snap2,3,name,whitespace in name: ' Widget B', Widget B,Widget B
+snap2,3,quantity,float quantity: '70.0',70.0,70
+snap2,6,sku,missing hyphen in SKU: 'SKU005',SKU005,SKU-005
+snap2,8,quantity,float quantity: '80.00',80.00,80
+snap2,9,sku,lowercase SKU: 'sku-008',sku-008,SKU-008
+snap2,11,name,whitespace in name: 'Mounting Bracket Large ',Mounting Bracket Large ,Mounting Bracket Large
+snap2,19,sku,missing hyphen in SKU: 'SKU018',SKU018,SKU-018
+snap2,22,name,whitespace in name: ' HDMI Cable 3ft ', HDMI Cable 3ft ,HDMI Cable 3ft
+snap2,34,counted_date,non-ISO date format: '01/15/2024',01/15/2024,2024-01-15
+snap2,54,quantity,negative quantity: '-5',-5,-5
+snap2,54,sku,duplicate SKU: SKU-045 appears 2 times,SKU-045,using first occurrence (line 44)
+comparison,44,name,name mismatch: 'Multimeter Pro' vs 'Multimeter Professional',Multimeter Professional,matched on SKU SKU-045
