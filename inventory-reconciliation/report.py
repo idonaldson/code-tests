@@ -104,9 +104,55 @@ def build_summary(result: ReconciliationResult) -> dict:
     }
 
 
-def write_summary_json(result: ReconciliationResult, path: str) -> None:
-    os.makedirs(os.path.dirname(path), exist_ok=True)
+def _change_to_dict(change_type: ChangeType, rec1, rec2) -> dict:
+    entry = {
+        "sku": rec1.sku,
+        "name": rec1.name,
+        "change_type": change_type.value,
+        "location": rec1.location,
+    }
+    if change_type == ChangeType.REMOVED:
+        entry["snap1_quantity"] = rec1.quantity
+        entry["snap1_date"] = rec1.counted_date
+    elif change_type == ChangeType.ADDED:
+        entry["snap2_quantity"] = rec1.quantity
+        entry["snap2_date"] = rec1.counted_date
+    else:
+        entry["snap1_quantity"] = rec1.quantity
+        entry["snap2_quantity"] = rec2.quantity
+        entry["delta"] = rec2.quantity - rec1.quantity
+        entry["snap1_date"] = rec1.counted_date
+        entry["snap2_date"] = rec2.counted_date
+    return entry
+
+
+def _issue_to_dict(issue: DataQualityIssue) -> dict:
+    return {
+        "source": issue.source,
+        "line_number": issue.line_number,
+        "field": issue.field,
+        "issue": issue.issue,
+        "raw_value": issue.raw_value,
+        "resolved_value": issue.resolved_value,
+    }
+
+
+def build_detailed_summary(result: ReconciliationResult) -> dict:
     summary = build_summary(result)
+    summary["details"] = {
+        "changes": [
+            _change_to_dict(ct, rec1, rec2) for ct, rec1, rec2 in result.changes
+        ],
+        "issues": [_issue_to_dict(i) for i in result.issues],
+    }
+    return summary
+
+
+def write_summary_json(
+    result: ReconciliationResult, path: str, *, detailed: bool = False
+) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    summary = build_detailed_summary(result) if detailed else build_summary(result)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
         f.write("\n")

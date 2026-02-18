@@ -20,6 +20,11 @@ def main() -> None:
     parser.add_argument(
         "--output-dir", default="output", help="Directory for output files"
     )
+    parser.add_argument(
+        "--include-summary-details",
+        action="store_true",
+        help="Include per-SKU changes and issues in summary.json",
+    )
     args = parser.parse_args()
 
     snap1_index, snap1_issues = load_inventory(args.snap1, "snap1")
@@ -30,7 +35,11 @@ def main() -> None:
     output_dir = args.output_dir
     write_changes_csv(result, os.path.join(output_dir, "reconciliation.csv"))
     write_issues_csv(result.issues, os.path.join(output_dir, "data_quality_issues.csv"))
-    write_summary_json(result, os.path.join(output_dir, "summary.json"))
+    write_summary_json(
+        result,
+        os.path.join(output_dir, "summary.json"),
+        detailed=args.include_summary_details,
+    )
     print_summary(result)
 
 

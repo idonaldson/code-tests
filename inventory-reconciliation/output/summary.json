@@ -4,5 +4,982 @@
   "quantity_changed": 71,
   "added": 5,
   "removed": 2,
-  "data_quality_issues": 14
+  "data_quality_issues": 14,
+  "details": {
+    "changes": [
+      {
+        "sku": "SKU-001",
+        "name": "Widget A",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 150,
+        "snap2_quantity": 145,
+        "delta": -5,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-002",
+        "name": "Widget B",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 75,
+        "snap2_quantity": 70,
+        "delta": -5,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-003",
+        "name": "Gadget Pro",
+        "change_type": "quantity_changed",
+        "location": "Warehouse B",
+        "snap1_quantity": 200,
+        "snap2_quantity": 185,
+        "delta": -15,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-004",
+        "name": "Gadget Lite",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 50,
+        "snap2_quantity": 48,
+        "delta": -2,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-005",
+        "name": "Connector Cable 6ft",
+        "change_type": "quantity_changed",
+        "location": "Warehouse C",
+        "snap1_quantity": 500,
+        "snap2_quantity": 480,
+        "delta": -20,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-006",
+        "name": "Connector Cable 10ft",
+        "change_type": "matched",
+        "location": "Warehouse C",
+        "snap1_quantity": 350,
+        "snap2_quantity": 350,
+        "delta": 0,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-007",
+        "name": "Power Supply Unit",
+        "change_type": "matched",
+        "location": "Warehouse A",
+        "snap1_quantity": 80,
+        "snap2_quantity": 80,
+        "delta": 0,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-008",
+        "name": "Power Supply Unit Pro",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 45,
+        "snap2_quantity": 42,
+        "delta": -3,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-009",
+        "name": "Mounting Bracket Small",
+        "change_type": "quantity_changed",
+        "location": "Warehouse B",
+        "snap1_quantity": 1000,
+        "snap2_quantity": 975,
+        "delta": -25,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-010",
+        "name": "Mounting Bracket Large",
+        "change_type": "quantity_changed",
+        "location": "Warehouse B",
+        "snap1_quantity": 750,
+        "snap2_quantity": 720,
+        "delta": -30,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-011",
+        "name": "LED Panel 12x12",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 120,
+        "snap2_quantity": 115,
+        "delta": -5,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-012",
+        "name": "LED Panel 24x24",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 90,
+        "snap2_quantity": 85,
+        "delta": -5,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-013",
+        "name": "Thermal Paste Tube",
+        "change_type": "quantity_changed",
+        "location": "Warehouse C",
+        "snap1_quantity": 2000,
+        "snap2_quantity": 1850,
+        "delta": -150,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-014",
+        "name": "Cooling Fan 80mm",
+        "change_type": "quantity_changed",
+        "location": "Warehouse B",
+        "snap1_quantity": 300,
+        "snap2_quantity": 290,
+        "delta": -10,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-015",
+        "name": "Cooling Fan 120mm",
+        "change_type": "quantity_changed",
+        "location": "Warehouse B",
+        "snap1_quantity": 250,
+        "snap2_quantity": 245,
+        "delta": -5,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-016",
+        "name": "USB Hub 4-Port",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 180,
+        "snap2_quantity": 165,
+        "delta": -15,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-017",
+        "name": "USB Hub 7-Port",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 95,
+        "snap2_quantity": 88,
+        "delta": -7,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-018",
+        "name": "Ethernet Cable Cat5",
+        "change_type": "quantity_changed",
+        "location": "Warehouse C",
+        "snap1_quantity": 800,
+        "snap2_quantity": 750,
+        "delta": -50,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-019",
+        "name": "Ethernet Cable Cat6",
+        "change_type": "quantity_changed",
+        "location": "Warehouse C",
+        "snap1_quantity": 600,
+        "snap2_quantity": 580,
+        "delta": -20,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-020",
+        "name": "Ethernet Cable Cat6a",
+        "change_type": "quantity_changed",
+        "location": "Warehouse C",
+        "snap1_quantity": 400,
+        "snap2_quantity": 390,
+        "delta": -10,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-021",
+        "name": "HDMI Cable 3ft",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 450,
+        "snap2_quantity": 425,
+        "delta": -25,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-022",
+        "name": "HDMI Cable 6ft",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 380,
+        "snap2_quantity": 365,
+        "delta": -15,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-023",
+        "name": "HDMI Cable 10ft",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 220,
+        "snap2_quantity": 210,
+        "delta": -10,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-024",
+        "name": "DisplayPort Cable",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 175,
+        "snap2_quantity": 170,
+        "delta": -5,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-025",
+        "name": "VGA Cable",
+        "change_type": "removed",
+        "location": "Warehouse B",
+        "snap1_quantity": 50,
+        "snap1_date": "2024-01-08"
+      },
+      {
+        "sku": "SKU-026",
+        "name": "DVI Cable",
+        "change_type": "removed",
+        "location": "Warehouse B",
+        "snap1_quantity": 35,
+        "snap1_date": "2024-01-08"
+      },
+      {
+        "sku": "SKU-027",
+        "name": "Audio Cable 3.5mm",
+        "change_type": "quantity_changed",
+        "location": "Warehouse C",
+        "snap1_quantity": 600,
+        "snap2_quantity": 575,
+        "delta": -25,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-028",
+        "name": "Audio Cable RCA",
+        "change_type": "quantity_changed",
+        "location": "Warehouse C",
+        "snap1_quantity": 400,
+        "snap2_quantity": 385,
+        "delta": -15,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-029",
+        "name": "Optical Audio Cable",
+        "change_type": "quantity_changed",
+        "location": "Warehouse C",
+        "snap1_quantity": 150,
+        "snap2_quantity": 145,
+        "delta": -5,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-030",
+        "name": "Surge Protector 6-Outlet",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 200,
+        "snap2_quantity": 188,
+        "delta": -12,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-031",
+        "name": "Surge Protector 12-Outlet",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 120,
+        "snap2_quantity": 112,
+        "delta": -8,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-032",
+        "name": "Extension Cord 10ft",
+        "change_type": "quantity_changed",
+        "location": "Warehouse B",
+        "snap1_quantity": 300,
+        "snap2_quantity": 285,
+        "delta": -15,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-033",
+        "name": "Extension Cord 25ft",
+        "change_type": "quantity_changed",
+        "location": "Warehouse B",
+        "snap1_quantity": 180,
+        "snap2_quantity": 172,
+        "delta": -8,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-034",
+        "name": "Power Strip",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 250,
+        "snap2_quantity": 240,
+        "delta": -10,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-035",
+        "name": "Cable Ties 100pk",
+        "change_type": "quantity_changed",
+        "location": "Warehouse C",
+        "snap1_quantity": 1500,
+        "snap2_quantity": 1420,
+        "delta": -80,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-036",
+        "name": "Cable Ties 500pk",
+        "change_type": "quantity_changed",
+        "location": "Warehouse C",
+        "snap1_quantity": 400,
+        "snap2_quantity": 385,
+        "delta": -15,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-037",
+        "name": "Velcro Straps 50pk",
+        "change_type": "quantity_changed",
+        "location": "Warehouse C",
+        "snap1_quantity": 800,
+        "snap2_quantity": 765,
+        "delta": -35,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-038",
+        "name": "Label Maker",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 25,
+        "snap2_quantity": 22,
+        "delta": -3,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-039",
+        "name": "Label Tape",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 200,
+        "snap2_quantity": 185,
+        "delta": -15,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-040",
+        "name": "Screwdriver Set",
+        "change_type": "quantity_changed",
+        "location": "Warehouse B",
+        "snap1_quantity": 150,
+        "snap2_quantity": 142,
+        "delta": -8,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-041",
+        "name": "Precision Screwdriver Set",
+        "change_type": "quantity_changed",
+        "location": "Warehouse B",
+        "snap1_quantity": 100,
+        "snap2_quantity": 95,
+        "delta": -5,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-042",
+        "name": "Wire Stripper",
+        "change_type": "quantity_changed",
+        "location": "Warehouse B",
+        "snap1_quantity": 75,
+        "snap2_quantity": 70,
+        "delta": -5,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-043",
+        "name": "Crimping Tool",
+        "change_type": "quantity_changed",
+        "location": "Warehouse B",
+        "snap1_quantity": 60,
+        "snap2_quantity": 58,
+        "delta": -2,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-044",
+        "name": "Multimeter Basic",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 40,
+        "snap2_quantity": 35,
+        "delta": -5,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-045",
+        "name": "Multimeter Pro",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 25,
+        "snap2_quantity": 23,
+        "delta": -2,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-046",
+        "name": "Soldering Iron",
+        "change_type": "quantity_changed",
+        "location": "Warehouse B",
+        "snap1_quantity": 35,
+        "snap2_quantity": 32,
+        "delta": -3,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-047",
+        "name": "Solder Wire",
+        "change_type": "quantity_changed",
+        "location": "Warehouse B",
+        "snap1_quantity": 300,
+        "snap2_quantity": 280,
+        "delta": -20,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-048",
+        "name": "Heat Shrink Tubing",
+        "change_type": "quantity_changed",
+        "location": "Warehouse C",
+        "snap1_quantity": 500,
+        "snap2_quantity": 475,
+        "delta": -25,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-049",
+        "name": "Electrical Tape",
+        "change_type": "quantity_changed",
+        "location": "Warehouse C",
+        "snap1_quantity": 800,
+        "snap2_quantity": 760,
+        "delta": -40,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-050",
+        "name": "Anti-Static Wrist Strap",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 200,
+        "snap2_quantity": 190,
+        "delta": -10,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-051",
+        "name": "Anti-Static Mat",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 50,
+        "snap2_quantity": 48,
+        "delta": -2,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-052",
+        "name": "Compressed Air Can",
+        "change_type": "quantity_changed",
+        "location": "Warehouse C",
+        "snap1_quantity": 400,
+        "snap2_quantity": 375,
+        "delta": -25,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-053",
+        "name": "Isopropyl Alcohol 99%",
+        "change_type": "quantity_changed",
+        "location": "Warehouse C",
+        "snap1_quantity": 150,
+        "snap2_quantity": 140,
+        "delta": -10,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-054",
+        "name": "Microfiber Cloth 10pk",
+        "change_type": "quantity_changed",
+        "location": "Warehouse C",
+        "snap1_quantity": 300,
+        "snap2_quantity": 285,
+        "delta": -15,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-055",
+        "name": "Screen Cleaner",
+        "change_type": "quantity_changed",
+        "location": "Warehouse C",
+        "snap1_quantity": 250,
+        "snap2_quantity": 235,
+        "delta": -15,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-056",
+        "name": "Keyboard Cleaner Gel",
+        "change_type": "quantity_changed",
+        "location": "Warehouse C",
+        "snap1_quantity": 180,
+        "snap2_quantity": 168,
+        "delta": -12,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-057",
+        "name": "Monitor Stand",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 45,
+        "snap2_quantity": 42,
+        "delta": -3,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-058",
+        "name": "Laptop Stand",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 60,
+        "snap2_quantity": 58,
+        "delta": -2,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-059",
+        "name": "Tablet Stand",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 80,
+        "snap2_quantity": 75,
+        "delta": -5,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-060",
+        "name": "Phone Stand",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 120,
+        "snap2_quantity": 115,
+        "delta": -5,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-061",
+        "name": "Desk Organizer",
+        "change_type": "quantity_changed",
+        "location": "Warehouse B",
+        "snap1_quantity": 90,
+        "snap2_quantity": 85,
+        "delta": -5,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-062",
+        "name": "Cable Management Box",
+        "change_type": "quantity_changed",
+        "location": "Warehouse B",
+        "snap1_quantity": 110,
+        "snap2_quantity": 105,
+        "delta": -5,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-063",
+        "name": "Headphone Hook",
+        "change_type": "quantity_changed",
+        "location": "Warehouse B",
+        "snap1_quantity": 200,
+        "snap2_quantity": 192,
+        "delta": -8,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-064",
+        "name": "Webcam Mount",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 75,
+        "snap2_quantity": 72,
+        "delta": -3,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-065",
+        "name": "Ring Light 10in",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 40,
+        "snap2_quantity": 38,
+        "delta": -2,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-066",
+        "name": "Ring Light 18in",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 25,
+        "snap2_quantity": 22,
+        "delta": -3,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-067",
+        "name": "Tripod Small",
+        "change_type": "quantity_changed",
+        "location": "Warehouse B",
+        "snap1_quantity": 55,
+        "snap2_quantity": 52,
+        "delta": -3,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-068",
+        "name": "Tripod Large",
+        "change_type": "quantity_changed",
+        "location": "Warehouse B",
+        "snap1_quantity": 35,
+        "snap2_quantity": 33,
+        "delta": -2,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-069",
+        "name": "Green Screen",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 20,
+        "snap2_quantity": 18,
+        "delta": -2,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-070",
+        "name": "Backdrop Stand",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 15,
+        "snap2_quantity": 12,
+        "delta": -3,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-071",
+        "name": "USB Microphone",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 30,
+        "snap2_quantity": 28,
+        "delta": -2,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-072",
+        "name": "XLR Microphone",
+        "change_type": "quantity_changed",
+        "location": "Warehouse A",
+        "snap1_quantity": 20,
+        "snap2_quantity": 18,
+        "delta": -2,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-073",
+        "name": "Pop Filter",
+        "change_type": "quantity_changed",
+        "location": "Warehouse B",
+        "snap1_quantity": 100,
+        "snap2_quantity": 95,
+        "delta": -5,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-074",
+        "name": "Boom Arm",
+        "change_type": "quantity_changed",
+        "location": "Warehouse B",
+        "snap1_quantity": 45,
+        "snap2_quantity": 42,
+        "delta": -3,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-075",
+        "name": "Shock Mount",
+        "change_type": "quantity_changed",
+        "location": "Warehouse B",
+        "snap1_quantity": 40,
+        "snap2_quantity": 38,
+        "delta": -2,
+        "snap1_date": "2024-01-08",
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-076",
+        "name": "Stream Deck Mini",
+        "change_type": "added",
+        "location": "Warehouse A",
+        "snap2_quantity": 15,
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-077",
+        "name": "Stream Deck XL",
+        "change_type": "added",
+        "location": "Warehouse A",
+        "snap2_quantity": 8,
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-078",
+        "name": "Capture Card",
+        "change_type": "added",
+        "location": "Warehouse A",
+        "snap2_quantity": 12,
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-079",
+        "name": "USB-C Hub",
+        "change_type": "added",
+        "location": "Warehouse A",
+        "snap2_quantity": 45,
+        "snap2_date": "2024-01-15"
+      },
+      {
+        "sku": "SKU-080",
+        "name": "Thunderbolt Cable",
+        "change_type": "added",
+        "location": "Warehouse A",
+        "snap2_quantity": 30,
+        "snap2_date": "2024-01-15"
+      }
+    ],
+    "issues": [
+      {
+        "source": "snap1",
+        "line_number": 36,
+        "field": "name",
+        "issue": "whitespace in name: 'Cable Ties 100pk '",
+        "raw_value": "Cable Ties 100pk ",
+        "resolved_value": "Cable Ties 100pk"
+      },
+      {
+        "source": "snap1",
+        "line_number": 53,
+        "field": "name",
+        "issue": "whitespace in name: ' Compressed Air Can'",
+        "raw_value": " Compressed Air Can",
+        "resolved_value": "Compressed Air Can"
+      },
+      {
+        "source": "snap2",
+        "line_number": 3,
+        "field": "name",
+        "issue": "whitespace in name: ' Widget B'",
+        "raw_value": " Widget B",
+        "resolved_value": "Widget B"
+      },
+      {
+        "source": "snap2",
+        "line_number": 3,
+        "field": "quantity",
+        "issue": "float quantity: '70.0'",
+        "raw_value": "70.0",
+        "resolved_value": "70"
+      },
+      {
+        "source": "snap2",
+        "line_number": 6,
+        "field": "sku",
+        "issue": "missing hyphen in SKU: 'SKU005'",
+        "raw_value": "SKU005",
+        "resolved_value": "SKU-005"
+      },
+      {
+        "source": "snap2",
+        "line_number": 8,
+        "field": "quantity",
+        "issue": "float quantity: '80.00'",
+        "raw_value": "80.00",
+        "resolved_value": "80"
+      },
+      {
+        "source": "snap2",
+        "line_number": 9,
+        "field": "sku",
+        "issue": "lowercase SKU: 'sku-008'",
+        "raw_value": "sku-008",
+        "resolved_value": "SKU-008"
+      },
+      {
+        "source": "snap2",
+        "line_number": 11,
+        "field": "name",
+        "issue": "whitespace in name: 'Mounting Bracket Large '",
+        "raw_value": "Mounting Bracket Large ",
+        "resolved_value": "Mounting Bracket Large"
+      },
+      {
+        "source": "snap2",
+        "line_number": 19,
+        "field": "sku",
+        "issue": "missing hyphen in SKU: 'SKU018'",
+        "raw_value": "SKU018",
+        "resolved_value": "SKU-018"
+      },
+      {
+        "source": "snap2",
+        "line_number": 22,
+        "field": "name",
+        "issue": "whitespace in name: ' HDMI Cable 3ft '",
+        "raw_value": " HDMI Cable 3ft ",
+        "resolved_value": "HDMI Cable 3ft"
+      },
+      {
+        "source": "snap2",
+        "line_number": 34,
+        "field": "counted_date",
+        "issue": "non-ISO date format: '01/15/2024'",
+        "raw_value": "01/15/2024",
+        "resolved_value": "2024-01-15"
+      },
+      {
+        "source": "snap2",
+        "line_number": 54,
+        "field": "quantity",
+        "issue": "negative quantity: '-5'",
+        "raw_value": "-5",
+        "resolved_value": "-5"
+      },
+      {
+        "source": "snap2",
+        "line_number": 54,
+        "field": "sku",
+        "issue": "duplicate SKU: SKU-045 appears 2 times",
+        "raw_value": "SKU-045",
+        "resolved_value": "using first occurrence (line 44)"
+      },
+      {
+        "source": "comparison",
+        "line_number": 44,
+        "field": "name",
+        "issue": "name mismatch: 'Multimeter Pro' vs 'Multimeter Professional'",
+        "raw_value": "Multimeter Professional",
+        "resolved_value": "matched on SKU SKU-045"
+      }
+    ]
+  }
 }

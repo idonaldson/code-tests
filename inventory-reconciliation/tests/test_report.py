@@ -14,6 +14,7 @@ from report import (
     write_summary_json,
     print_summary,
     build_summary,
+    build_detailed_summary,
 )
 
 
@@ -113,6 +114,39 @@ class TestPrintSummary:
         assert "4" in output
 
 
+class TestWriteSummaryJsonDetailed:
+    def test_detailed_includes_changes_and_issues(self):
+        result = _make_result()
+        with tempfile.NamedTemporaryFile(
+            mode="w", suffix=".json", delete=False, dir=tempfile.gettempdir()
+        ) as f:
+            path = f.name
+        try:
+            write_summary_json(result, path, detailed=True)
+            with open(path) as f:
+                data = json.load(f)
+            assert data["total_skus"] == 4
+            assert "details" in data
+            assert len(data["details"]["changes"]) == 4
+            assert len(data["details"]["issues"]) == 1
+        finally:
+            os.unlink(path)
+
+    def test_non_detailed_has_no_details(self):
+        result = _make_result()
+        with tempfile.NamedTemporaryFile(
+            mode="w", suffix=".json", delete=False, dir=tempfile.gettempdir()
+        ) as f:
+            path = f.name
+        try:
+            write_summary_json(result, path)
+            with open(path) as f:
+                data = json.load(f)
+            assert "details" not in data
+        finally:
+            os.unlink(path)
+
+
 class TestBuildSummary:
     def test_counts(self):
         result = _make_result()
@@ -121,3 +155,49 @@ class TestBuildSummary:
         assert summary["quantity_changed"] == 1
         assert summary["added"] == 1
         assert summary["removed"] == 1
+
+
+class TestBuildDetailedSummary:
+    def test_has_details_key(self):
+        result = _make_result()
+        summary = build_detailed_summary(result)
+        assert "details" in summary
+        assert "changes" in summary["details"]
+        assert "issues" in summary["details"]
+
+    def test_change_types(self):
+        result = _make_result()
+        summary = build_detailed_summary(result)
+        changes = summary["details"]["changes"]
+        types = [c["change_type"] for c in changes]
+        assert types == ["matched", "quantity_changed", "removed", "added"]
+
+    def test_quantity_changed_has_delta(self):
+        result = _make_result()
+        summary = build_detailed_summary(result)
+        qty_change = summary["details"]["changes"][1]
+        assert qty_change["snap1_quantity"] == 50
+        assert qty_change["snap2_quantity"] == 40
+        assert qty_change["delta"] == -10
+
+    def test_removed_has_snap1_only(self):
+        result = _make_result()
+        summary = build_detailed_summary(result)
+        removed = summary["details"]["changes"][2]
+        assert "snap1_quantity" in removed
+        assert "snap2_quantity" not in removed
+
+    def test_added_has_snap2_only(self):
+        result = _make_result()
+        summary = build_detailed_summary(result)
+        added = summary["details"]["changes"][3]
+        assert "snap2_quantity" in added
+        assert "snap1_quantity" not in added
+
+    def test_issue_fields(self):
+        result = _make_result()
+        summary = build_detailed_summary(result)
+        issue = summary["details"]["issues"][0]
+        assert issue["source"] == "snap2"
+        assert issue["field"] == "sku"
+        assert issue["issue"] == "test issue"

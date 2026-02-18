@@ -29,16 +29,17 @@ Data issues were immediately found by manually looking at the two csv files.
 
 My first step was to use plan mode with Claude Code Opus 4.6 and an iterative planning session until the generated plan
 aligned with what I wanted the tooling to produce. With this small of a task I didn't see a need to use a skill agent,
-or any extra bits on top of claude code, this assignment should be straightforward Python and CC can easily handle it.
+or any extra bits on top of claude code, this assignment should be straightforward Python and Claude Code can easily handle it.
 
 Architecture is flat modules with pure functions and dataclasses — no class hierarchies. Each normalizer returns a
 `(cleaned_value, list[str])` tuple so issue collection is side-effect free. Schema detection auto-maps column names
 from the CSV header row, so the tool works with either snapshot format without hardcoding.
 
 Key decisions:
-- Normalize at load time — the differ only sees clean data
-- Duplicates: keep all, flag, pick first — never silently discard rows
-- Negatives: flag, don't reject — leave resolution to humans
+- Normalize at load time — `differ.py` only sees clean data
+- Duplicates: keep all, flag, pick first — we will never silently discard rows
+- Negatives: flag, don't reject — leaves resolution to a human reviewer. If I had the ability to ask follow up clarification questions,
+   we perhaps may be able to automate this, but without knowing more, I'll just flag them for review.
 - Three output files: `reconciliation.csv`, `data_quality_issues.csv`, `summary.json`
 
 ### How to Run
