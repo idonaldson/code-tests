@@ -1,7 +1,7 @@
 [project]
 name = "inventory-reconciliation"
 version = "0.1.0"
-description = "Add your description here"
+description = "Inventory Reconciliation utility"
 requires-python = ">=3.12"
 dependencies = []
 
