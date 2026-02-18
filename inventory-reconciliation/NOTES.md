@@ -41,6 +41,26 @@ Key decisions:
 - Negatives: flag, don't reject — leave resolution to humans
 - Three output files: `reconciliation.csv`, `data_quality_issues.csv`, `summary.json`
 
+### How to Run
+
+Requires [uv](https://docs.astral.sh/uv/getting-started/installation/) (manages Python version and dependencies).
+
+```bash
+# Install dependencies
+uv sync
+
+# Run reconciliation
+uv run python reconcile.py data/snapshot_1.csv data/snapshot_2.csv --output-dir output
+
+# Run tests
+uv run pytest tests/ -v
+```
+
+Output files are written to `output/`:
+- `reconciliation.csv` — one row per SKU with change type and quantities
+- `data_quality_issues.csv` — all flagged data quality issues
+- `summary.json` — aggregate counts
+
 ### Results
 
 | Category                       | Count |
