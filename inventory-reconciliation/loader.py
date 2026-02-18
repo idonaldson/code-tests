@@ -11,7 +11,7 @@ from normalize import normalize_sku, parse_quantity, normalize_date, clean_name
 def stream_records(
     path: str, source: str
 ) -> Generator[tuple[InventoryRecord, list[DataQualityIssue]], None, None]:
-    with open(path, newline="", encoding="utf-8") as f:
+    with open(path, newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
         mapping = detect_schema(reader.fieldnames or [])
         for line_number, row in enumerate(reader, start=2):

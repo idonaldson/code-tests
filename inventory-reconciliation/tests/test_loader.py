@@ -29,6 +29,13 @@ class TestStreamRecords:
         assert records[0][0].sku == "SKU-001"
         assert records[0][0].name == "Widget A"
 
+    def test_windows_bom_and_crlf(self):
+        records = list(
+            stream_records(os.path.join(FIXTURES, "bom_snap.csv"), "snap1")
+        )
+        assert len(records) == 1
+        assert records[0][0].sku == "SKU-001"
+
 
 class TestLoadInventory:
     def test_index_by_sku(self):
