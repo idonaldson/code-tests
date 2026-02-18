@@ -31,29 +31,55 @@ Data issues were immediately found by manually looking at the two csv files.
 
 ### Approach
 
-My first step was to use plan mode with Claude Code Opus 4.6 and an iterative planning session until the generated plan
-aligned with what I wanted the tooling to produce. With this small of a task I didn't see a need to use a skill agent,
-or any extra bits on top of claude code, this assignment should be straightforward Python and Claude Code can easily handle it.
+#### Architecture:
 
-Claude built the happy path first. Then we iterate. Add handling for Windows UTF-8 BOM, edge cases such as missing
-fields, or empty rows.
+I chose flat modules with pure functions (`loader.py`, `differ.py`, `report.py`, `normalize.py`, `schema.py`) over
+two alternatives I considered:
 
-When I'm building with Claude Code, I like to have one terminal open for Claude Code and one running tests. I find it
-much easier to catch any bugs or issues in the code before Claude thinks it's done, then I can interupt the tooling and 
-redirect Claude as it's working. It's like pair programming in a sense.
+1. Pipeline pattern. loader → normalizer → diff check → reporter as chained steps. This is appealing for
+   composability, but this tool has a fixed three step workflow. A pipeline approach would add abstraction without
+   any flexibility. Without more requirements, I don't see a realistic scenario where someone would reorder the steps. 
+   The flat structure makes the call chain obvious from `reconcile.py`.
 
-~20 minutes of coding with Claude, it thinks it's done. Now we do a review and pick apart anything that looks hacky and rework the parts that need it.
+2. Class hierarchy. This would centralize state in the tool but would create coupling. 
+   The current design also lets us test everything independently.
 
-Architecture is flat modules with pure functions and dataclasses — no class hierarchies. Each normalizer returns a
-`(cleaned_value, list[str])` tuple so issue collection is side-effect free. Schema detection auto-maps column names
-from the CSV header row, so the tool works with either snapshot format without hardcoding.
+#### Data Modeling
 
-Key decisions:
-- Normalize at load time — `differ.py` only sees clean data
-- Duplicates: keep all, flag, pick first — we will never silently discard rows
-- Negatives: flag, don't reject — leaves resolution to a human reviewer. If I had the ability to ask follow up clarification questions,
-   we perhaps may be able to automate this, but without knowing more, I'll just flag them for review.
-- Three output files: `reconciliation.csv`, `data_quality_issues.csv`, `summary.json`
+1. dataclasses over NamedTuples9. NamedTuples were considered, but dataclasses give us explicit field names 
+`Change(change_type=..., snap1=..., snap2=...)` vs positional args. I think it reads easier and the performance hit here
+is close to nonexistent given the scale of the data.
+
+2. Schema detection from the CSV header row. The two snapshots use different column and rather than hardcoding a mapping or
+requiring a config, `schema.py` detects the schema from headers. This means the tool handles either format
+without the user specifying which is which. If the schema were to change again, I would revisit this decision and add
+a config option. But I'm trying to avoid overengineering this take-home.
+
+#### Trade-offs
+
+1. Normalize at load time.`differ.py` only sees clean data. The alternative would be to normalize
+   during comparison and would mean the difference module would need to know about SKU formats and date parsing. This 
+   violates the separation of concerns I was going for. The trade-off is that normalization issues happen in the loader phase, not the
+   comparison phase.
+
+2. Duplicates. we never silently discard rows. The differ script uses the first occurrence. This was a deliberate choice: 
+   in a production setting we would never discard data without explicit rules in place and logs of it happening. Failing on
+   duplicates is not realistic when dealing with real world data that I don't have control over. If we knew duplicates 
+   should never happen, perhaps failing is right, but I don't, so flagging is right and lets a human decide.
+
+3. Negatives. Again, I'm leaving resolution to a human. Without domain context on
+   what negatives represent, I feel like rejecting them would be a problem.
+
+4. CSV streaming. The dataset supplied for this test is very small, but using csv streaming from the
+   standard library has zero dependencies, handles larger test files, and keeps the deployment footprint
+   minimal if this was to be dropped in AWS Lambda, for example. Pandas would add ~150MB to the runtime for functionality 
+   we don't need. I constantly dealt with size issues in production code with pandas/numby trying to sneak in.
+
+#### Process
+
+I used Claude Code as a pair programmer: one terminal running Claude, another running tests. I directed the
+architecture and data modeling decisions above, had Claude build the happy path first, then iterated on edge
+cases. My role was steering the design and catching issues during development rather than reviewing after the fact.
 
 ### How to Run
 
