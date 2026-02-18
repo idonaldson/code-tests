@@ -21,7 +21,8 @@ def write_changes_csv(result: ReconciliationResult, path: str) -> None:
                 "snap1_quantity",
                 "snap2_quantity",
                 "quantity_delta",
-                "location",
+                "snap1_location",
+                "snap2_location",
                 "snap1_date",
                 "snap2_date",
             ]
@@ -37,6 +38,7 @@ def write_changes_csv(result: ReconciliationResult, path: str) -> None:
                         "",
                         "",
                         change.snap1.location,
+                        "",
                         change.snap1.counted_date,
                         "",
                     ]
@@ -49,6 +51,7 @@ def write_changes_csv(result: ReconciliationResult, path: str) -> None:
                         change.change_type.value,
                         "",
                         change.snap2.quantity,
+                        "",
                         "",
                         change.snap2.location,
                         "",
@@ -66,6 +69,7 @@ def write_changes_csv(result: ReconciliationResult, path: str) -> None:
                         change.snap2.quantity,
                         delta,
                         change.snap1.location,
+                        change.snap2.location,
                         change.snap1.counted_date,
                         change.snap2.counted_date,
                     ]
@@ -98,6 +102,8 @@ def build_summary(result: ReconciliationResult) -> dict:
         "total_skus": len(result.changes),
         "matched": counts.get("matched", 0),
         "quantity_changed": counts.get("quantity_changed", 0),
+        "location_changed": counts.get("location_changed", 0),
+        "changed": counts.get("changed", 0),
         "added": counts.get("added", 0),
         "removed": counts.get("removed", 0),
         "data_quality_issues": len(result.issues),
@@ -110,18 +116,21 @@ def _change_to_dict(change: Change) -> dict:
         "sku": rec.sku,
         "name": rec.name,
         "change_type": change.change_type.value,
-        "location": rec.location,
     }
     if change.change_type == ChangeType.REMOVED:
         entry["snap1_quantity"] = change.snap1.quantity
+        entry["snap1_location"] = change.snap1.location
         entry["snap1_date"] = change.snap1.counted_date
     elif change.change_type == ChangeType.ADDED:
         entry["snap2_quantity"] = change.snap2.quantity
+        entry["snap2_location"] = change.snap2.location
         entry["snap2_date"] = change.snap2.counted_date
     else:
         entry["snap1_quantity"] = change.snap1.quantity
         entry["snap2_quantity"] = change.snap2.quantity
         entry["delta"] = change.snap2.quantity - change.snap1.quantity
+        entry["snap1_location"] = change.snap1.location
+        entry["snap2_location"] = change.snap2.location
         entry["snap1_date"] = change.snap1.counted_date
         entry["snap2_date"] = change.snap2.counted_date
     return entry
@@ -165,6 +174,8 @@ def print_summary(result: ReconciliationResult, file=sys.stdout) -> None:
     print(f"Total unique SKUs:     {summary['total_skus']}", file=file)
     print(f"Matched (no change):   {summary['matched']}", file=file)
     print(f"Quantity changed:      {summary['quantity_changed']}", file=file)
+    print(f"Location changed:      {summary['location_changed']}", file=file)
+    print(f"Changed (qty + loc):   {summary['changed']}", file=file)
     print(f"Added (new in snap2):  {summary['added']}", file=file)
     print(f"Removed (snap1 only):  {summary['removed']}", file=file)
     print(f"Data quality issues:   {summary['data_quality_issues']}", file=file)

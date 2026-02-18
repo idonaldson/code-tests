@@ -2,8 +2,8 @@ from models import InventoryRecord, ChangeType
 from differ import reconcile
 
 
-def _rec(sku, name="Test", quantity=10, source="snap1", line=2):
-    return InventoryRecord(sku, sku, name, quantity, "WH-A", "2024-01-08", source, line)
+def _rec(sku, name="Test", quantity=10, location="WH-A", source="snap1", line=2):
+    return InventoryRecord(sku, sku, name, quantity, location, "2024-01-08", source, line)
 
 
 class TestReconcile:
@@ -62,6 +62,20 @@ class TestReconcile:
         result = reconcile(snap1, snap2, [], [])
         skus = [c.snap1.sku for c in result.changes]
         assert skus == ["SKU-001", "SKU-003"]
+
+    def test_location_changed(self):
+        snap1 = {"SKU-001": [_rec("SKU-001", quantity=100, location="WH-A")]}
+        snap2 = {"SKU-001": [_rec("SKU-001", quantity=100, location="WH-B", source="snap2")]}
+        result = reconcile(snap1, snap2, [], [])
+        assert result.changes[0].change_type == ChangeType.LOCATION_CHANGED
+        assert result.changes[0].snap1.location == "WH-A"
+        assert result.changes[0].snap2.location == "WH-B"
+
+    def test_quantity_and_location_changed(self):
+        snap1 = {"SKU-001": [_rec("SKU-001", quantity=100, location="WH-A")]}
+        snap2 = {"SKU-001": [_rec("SKU-001", quantity=90, location="WH-B", source="snap2")]}
+        result = reconcile(snap1, snap2, [], [])
+        assert result.changes[0].change_type == ChangeType.CHANGED
 
     def test_duplicate_uses_first(self):
         snap1 = {"SKU-001": [_rec("SKU-001", quantity=100)]}

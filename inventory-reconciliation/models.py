@@ -8,6 +8,8 @@ class ChangeType(enum.Enum):
     ADDED = "added"
     REMOVED = "removed"
     QUANTITY_CHANGED = "quantity_changed"
+    LOCATION_CHANGED = "location_changed"
+    CHANGED = "changed"
     MATCHED = "matched"
 
 

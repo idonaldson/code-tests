@@ -39,8 +39,15 @@ def reconcile(
                     )
                 )
 
-            if rec1.quantity != rec2.quantity:
+            qty_changed = rec1.quantity != rec2.quantity
+            loc_changed = rec1.location != rec2.location
+
+            if qty_changed and loc_changed:
+                result.changes.append(Change(ChangeType.CHANGED, rec1, rec2))
+            elif qty_changed:
                 result.changes.append(Change(ChangeType.QUANTITY_CHANGED, rec1, rec2))
+            elif loc_changed:
+                result.changes.append(Change(ChangeType.LOCATION_CHANGED, rec1, rec2))
             else:
                 result.changes.append(Change(ChangeType.MATCHED, rec1, rec2))
 
