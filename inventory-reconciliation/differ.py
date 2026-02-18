@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from models import InventoryRecord, DataQualityIssue, ReconciliationResult, ChangeType
+from models import InventoryRecord, DataQualityIssue, ReconciliationResult, ChangeType, Change
 
 
 def reconcile(
@@ -20,9 +20,9 @@ def reconcile(
         in_snap2 = sku in snap2_index
 
         if in_snap1 and not in_snap2:
-            result.changes.append((ChangeType.REMOVED, snap1_index[sku][0], None))
+            result.changes.append(Change(ChangeType.REMOVED, snap1_index[sku][0], None))
         elif in_snap2 and not in_snap1:
-            result.changes.append((ChangeType.ADDED, snap2_index[sku][0], None))
+            result.changes.append(Change(ChangeType.ADDED, None, snap2_index[sku][0]))
         else:
             rec1 = snap1_index[sku][0]
             rec2 = snap2_index[sku][0]
@@ -40,8 +40,8 @@ def reconcile(
                 )
 
             if rec1.quantity != rec2.quantity:
-                result.changes.append((ChangeType.QUANTITY_CHANGED, rec1, rec2))
+                result.changes.append(Change(ChangeType.QUANTITY_CHANGED, rec1, rec2))
             else:
-                result.changes.append((ChangeType.MATCHED, rec1, rec2))
+                result.changes.append(Change(ChangeType.MATCHED, rec1, rec2))
 
     return result

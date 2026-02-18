@@ -2,7 +2,8 @@
 ## 2026-02-18
 ### Assumptions
 1. We can't ask for clarification on the inventory table names.
-2. snapshot_2.csv is a more recent export with update column names. I'm going to assume
+
+2. `snapshot_2.csv` is a more recent export with updated column names. I'm going to assume
    that the previous snapshot is from an older version of the data model and the inventory table names have been
    updated.
 
@@ -10,7 +11,10 @@
    this specific use case, but if there are larger test datasets this becomes a bottleneck. A better approach would be
    to use a database like SQLite, Postgres, or MySQL. However, that's way overengineered for this use case. I'm going to
    use csv streaming, which is part of the standard library and can handle larger test datasets if they exist, and we
-   want to test it.
+   want to test it. Using pure csv streaming also allows us to deploy this somewhere like AWS Lambda without having concerns
+   about the size of the runtime environment.
+
+4. We only want to compare 2 snapshots at a time. 
 
 ### Data Issues
 Data issues were immediately found by manually looking at the two csv files.
@@ -37,6 +41,8 @@ fields, or empty rows.
 When I'm building with Claude Code, I like to have one terminal open for Claude Code and one running tests. I find it
 much easier to catch any bugs or issues in the code before Claude thinks it's done, then I can interupt the tooling and 
 redirect Claude as it's working. It's like pair programming in a sense.
+
+~20 minutes of coding with Claude, it thinks it's done. Now we do a review and pick apart anything that looks hacky and rework the parts that need it.
 
 Architecture is flat modules with pure functions and dataclasses — no class hierarchies. Each normalizer returns a
 `(cleaned_value, list[str])` tuple so issue collection is side-effect free. Schema detection auto-maps column names

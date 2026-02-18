@@ -6,7 +6,7 @@ import os
 import sys
 from collections import Counter
 
-from models import ReconciliationResult, ChangeType, DataQualityIssue
+from models import ReconciliationResult, ChangeType, DataQualityIssue, Change
 
 
 def write_changes_csv(result: ReconciliationResult, path: str) -> None:
@@ -26,48 +26,48 @@ def write_changes_csv(result: ReconciliationResult, path: str) -> None:
                 "snap2_date",
             ]
         )
-        for change_type, rec1, rec2 in result.changes:
-            if change_type == ChangeType.REMOVED:
+        for change in result.changes:
+            if change.change_type == ChangeType.REMOVED:
                 writer.writerow(
                     [
-                        rec1.sku,
-                        rec1.name,
-                        change_type.value,
-                        rec1.quantity,
+                        change.snap1.sku,
+                        change.snap1.name,
+                        change.change_type.value,
+                        change.snap1.quantity,
                         "",
                         "",
-                        rec1.location,
-                        rec1.counted_date,
+                        change.snap1.location,
+                        change.snap1.counted_date,
                         "",
                     ]
                 )
-            elif change_type == ChangeType.ADDED:
+            elif change.change_type == ChangeType.ADDED:
                 writer.writerow(
                     [
-                        rec1.sku,
-                        rec1.name,
-                        change_type.value,
+                        change.snap2.sku,
+                        change.snap2.name,
+                        change.change_type.value,
                         "",
-                        rec1.quantity,
+                        change.snap2.quantity,
                         "",
-                        rec1.location,
+                        change.snap2.location,
                         "",
-                        rec1.counted_date,
+                        change.snap2.counted_date,
                     ]
                 )
             else:
-                delta = rec2.quantity - rec1.quantity
+                delta = change.snap2.quantity - change.snap1.quantity
                 writer.writerow(
                     [
-                        rec1.sku,
-                        rec1.name,
-                        change_type.value,
-                        rec1.quantity,
-                        rec2.quantity,
+                        change.snap1.sku,
+                        change.snap1.name,
+                        change.change_type.value,
+                        change.snap1.quantity,
+                        change.snap2.quantity,
                         delta,
-                        rec1.location,
-                        rec1.counted_date,
-                        rec2.counted_date,
+                        change.snap1.location,
+                        change.snap1.counted_date,
+                        change.snap2.counted_date,
                     ]
                 )
 
@@ -93,7 +93,7 @@ def write_issues_csv(issues: list[DataQualityIssue], path: str) -> None:
 
 
 def build_summary(result: ReconciliationResult) -> dict:
-    counts = Counter(ct.value for ct, _, _ in result.changes)
+    counts = Counter(c.change_type.value for c in result.changes)
     return {
         "total_skus": len(result.changes),
         "matched": counts.get("matched", 0),
@@ -104,25 +104,26 @@ def build_summary(result: ReconciliationResult) -> dict:
     }
 
 
-def _change_to_dict(change_type: ChangeType, rec1, rec2) -> dict:
+def _change_to_dict(change: Change) -> dict:
+    rec = change.snap1 or change.snap2
     entry = {
-        "sku": rec1.sku,
-        "name": rec1.name,
-        "change_type": change_type.value,
-        "location": rec1.location,
+        "sku": rec.sku,
+        "name": rec.name,
+        "change_type": change.change_type.value,
+        "location": rec.location,
     }
-    if change_type == ChangeType.REMOVED:
-        entry["snap1_quantity"] = rec1.quantity
-        entry["snap1_date"] = rec1.counted_date
-    elif change_type == ChangeType.ADDED:
-        entry["snap2_quantity"] = rec1.quantity
-        entry["snap2_date"] = rec1.counted_date
+    if change.change_type == ChangeType.REMOVED:
+        entry["snap1_quantity"] = change.snap1.quantity
+        entry["snap1_date"] = change.snap1.counted_date
+    elif change.change_type == ChangeType.ADDED:
+        entry["snap2_quantity"] = change.snap2.quantity
+        entry["snap2_date"] = change.snap2.counted_date
     else:
-        entry["snap1_quantity"] = rec1.quantity
-        entry["snap2_quantity"] = rec2.quantity
-        entry["delta"] = rec2.quantity - rec1.quantity
-        entry["snap1_date"] = rec1.counted_date
-        entry["snap2_date"] = rec2.counted_date
+        entry["snap1_quantity"] = change.snap1.quantity
+        entry["snap2_quantity"] = change.snap2.quantity
+        entry["delta"] = change.snap2.quantity - change.snap1.quantity
+        entry["snap1_date"] = change.snap1.counted_date
+        entry["snap2_date"] = change.snap2.counted_date
     return entry
 
 
@@ -141,7 +142,7 @@ def build_detailed_summary(result: ReconciliationResult) -> dict:
     summary = build_summary(result)
     summary["details"] = {
         "changes": [
-            _change_to_dict(ct, rec1, rec2) for ct, rec1, rec2 in result.changes
+            _change_to_dict(c) for c in result.changes
         ],
         "issues": [_issue_to_dict(i) for i in result.issues],
     }

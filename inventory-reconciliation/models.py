@@ -33,9 +33,14 @@ class DataQualityIssue:
     resolved_value: str
 
 
+@dataclass(frozen=True)
+class Change:
+    change_type: ChangeType
+    snap1: InventoryRecord | None
+    snap2: InventoryRecord | None
+
+
 @dataclass
 class ReconciliationResult:
-    changes: list[tuple[ChangeType, InventoryRecord, InventoryRecord | None]] = field(
-        default_factory=list
-    )
+    changes: list[Change] = field(default_factory=list)
     issues: list[DataQualityIssue] = field(default_factory=list)

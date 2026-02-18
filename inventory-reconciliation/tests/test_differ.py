@@ -17,28 +17,29 @@ class TestReconcile:
         snap2 = {"SKU-001": [_rec("SKU-001", quantity=100, source="snap2")]}
         result = reconcile(snap1, snap2, [], [])
         assert len(result.changes) == 1
-        assert result.changes[0][0] == ChangeType.MATCHED
+        assert result.changes[0].change_type == ChangeType.MATCHED
 
     def test_quantity_changed(self):
         snap1 = {"SKU-001": [_rec("SKU-001", quantity=100)]}
         snap2 = {"SKU-001": [_rec("SKU-001", quantity=90, source="snap2")]}
         result = reconcile(snap1, snap2, [], [])
-        assert result.changes[0][0] == ChangeType.QUANTITY_CHANGED
-        assert result.changes[0][1].quantity == 100
-        assert result.changes[0][2].quantity == 90
+        assert result.changes[0].change_type == ChangeType.QUANTITY_CHANGED
+        assert result.changes[0].snap1.quantity == 100
+        assert result.changes[0].snap2.quantity == 90
 
     def test_removed(self):
         snap1 = {"SKU-001": [_rec("SKU-001")]}
         snap2 = {}
         result = reconcile(snap1, snap2, [], [])
-        assert result.changes[0][0] == ChangeType.REMOVED
-        assert result.changes[0][2] is None
+        assert result.changes[0].change_type == ChangeType.REMOVED
+        assert result.changes[0].snap2 is None
 
     def test_added(self):
         snap1 = {}
         snap2 = {"SKU-001": [_rec("SKU-001", source="snap2")]}
         result = reconcile(snap1, snap2, [], [])
-        assert result.changes[0][0] == ChangeType.ADDED
+        assert result.changes[0].change_type == ChangeType.ADDED
+        assert result.changes[0].snap1 is None
 
     def test_name_mismatch_flagged(self):
         snap1 = {"SKU-001": [_rec("SKU-001", name="Widget Pro")]}
@@ -64,7 +65,7 @@ class TestReconcile:
             "SKU-003": [_rec("SKU-003", source="snap2")],
         }
         result = reconcile(snap1, snap2, [], [])
-        skus = [c[1].sku for c in result.changes]
+        skus = [c.snap1.sku for c in result.changes]
         assert skus == ["SKU-001", "SKU-003"]
 
     def test_duplicate_uses_first(self):
@@ -76,4 +77,4 @@ class TestReconcile:
             ]
         }
         result = reconcile(snap1, snap2, [], [])
-        assert result.changes[0][2].quantity == 90
+        assert result.changes[0].snap2.quantity == 90

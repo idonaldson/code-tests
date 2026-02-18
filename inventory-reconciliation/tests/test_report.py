@@ -7,7 +7,7 @@ from io import StringIO
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from models import InventoryRecord, DataQualityIssue, ReconciliationResult, ChangeType
+from models import InventoryRecord, DataQualityIssue, ReconciliationResult, ChangeType, Change
 from report import (
     write_changes_csv,
     write_issues_csv,
@@ -25,18 +25,18 @@ def _rec(sku, name="Test", quantity=10, source="snap1", line=2):
 def _make_result():
     result = ReconciliationResult()
     result.changes = [
-        (
+        Change(
             ChangeType.MATCHED,
             _rec("SKU-001", quantity=100),
             _rec("SKU-001", quantity=100, source="snap2"),
         ),
-        (
+        Change(
             ChangeType.QUANTITY_CHANGED,
             _rec("SKU-002", quantity=50),
             _rec("SKU-002", quantity=40, source="snap2"),
         ),
-        (ChangeType.REMOVED, _rec("SKU-003"), None),
-        (ChangeType.ADDED, _rec("SKU-004", source="snap2"), None),
+        Change(ChangeType.REMOVED, _rec("SKU-003"), None),
+        Change(ChangeType.ADDED, None, _rec("SKU-004", source="snap2")),
     ]
     result.issues = [
         DataQualityIssue("snap2", 3, "sku", "test issue", "raw", "clean"),

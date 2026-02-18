@@ -25,32 +25,32 @@ class TestIntegration:
 
     def test_matched_count(self):
         result = _run()
-        matched = [c for c in result.changes if c[0] == ChangeType.MATCHED]
+        matched = [c for c in result.changes if c.change_type == ChangeType.MATCHED]
         assert len(matched) == 2
 
     def test_quantity_changed_count(self):
         result = _run()
-        changed = [c for c in result.changes if c[0] == ChangeType.QUANTITY_CHANGED]
+        changed = [c for c in result.changes if c.change_type == ChangeType.QUANTITY_CHANGED]
         assert len(changed) == 71
 
     def test_removed_count(self):
         result = _run()
-        removed = [c for c in result.changes if c[0] == ChangeType.REMOVED]
+        removed = [c for c in result.changes if c.change_type == ChangeType.REMOVED]
         assert len(removed) == 2
 
     def test_removed_skus(self):
         result = _run()
-        removed_skus = {c[1].sku for c in result.changes if c[0] == ChangeType.REMOVED}
+        removed_skus = {c.snap1.sku for c in result.changes if c.change_type == ChangeType.REMOVED}
         assert removed_skus == {"SKU-025", "SKU-026"}
 
     def test_added_count(self):
         result = _run()
-        added = [c for c in result.changes if c[0] == ChangeType.ADDED]
+        added = [c for c in result.changes if c.change_type == ChangeType.ADDED]
         assert len(added) == 5
 
     def test_added_skus(self):
         result = _run()
-        added_skus = {c[1].sku for c in result.changes if c[0] == ChangeType.ADDED}
+        added_skus = {c.snap2.sku for c in result.changes if c.change_type == ChangeType.ADDED}
         assert added_skus == {"SKU-076", "SKU-077", "SKU-078", "SKU-079", "SKU-080"}
 
     def test_data_quality_issue_count(self):
