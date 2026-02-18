@@ -92,6 +92,11 @@ uv sync
 # Run reconciliation
 uv run python reconcile.py data/snapshot_1.csv data/snapshot_2.csv --output-dir output
 
+or with detailed output 
+
+uv run python reconcile.py data/snapshot_1.csv data/snapshot_2.csv --include-summary-details --output-dir output
+
+
 # Run tests
 uv run pytest tests/ -v
 ```
