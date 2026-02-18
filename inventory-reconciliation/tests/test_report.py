@@ -1,11 +1,8 @@
-import sys
 import os
 import json
 import csv
 import tempfile
 from io import StringIO
-
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from models import InventoryRecord, DataQualityIssue, ReconciliationResult, ChangeType, Change
 from report import (
