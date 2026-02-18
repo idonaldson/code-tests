@@ -1,0 +1,5 @@
+sku,name,quantity,location,last_counted
+SKU-001,Widget A,100,Warehouse A,2024-01-08
+,,,,
+SKU-002,Widget B,50,Warehouse B,2024-01-08
+

@@ -31,6 +31,13 @@ My first step was to use plan mode with Claude Code Opus 4.6 and an iterative pl
 aligned with what I wanted the tooling to produce. With this small of a task I didn't see a need to use a skill agent,
 or any extra bits on top of claude code, this assignment should be straightforward Python and Claude Code can easily handle it.
 
+Claude built the happy path first. Then we iterate. Add handling for Windows UTF-8 BOM, edge cases such as missing
+fields, or empty rows.
+
+When I'm building with Claude Code, I like to have one terminal open for Claude Code and one running tests. I find it
+much easier to catch any bugs or issues in the code before Claude thinks it's done, then I can interupt the tooling and 
+redirect Claude as it's working. It's like pair programming in a sense.
+
 Architecture is flat modules with pure functions and dataclasses — no class hierarchies. Each normalizer returns a
 `(cleaned_value, list[str])` tuple so issue collection is side-effect free. Schema detection auto-maps column names
 from the CSV header row, so the tool works with either snapshot format without hardcoding.

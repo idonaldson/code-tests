@@ -10,11 +10,41 @@ from normalize import normalize_sku, parse_quantity, normalize_date, clean_name
 
 def stream_records(
     path: str, source: str
-) -> Generator[tuple[InventoryRecord, list[DataQualityIssue]], None, None]:
+) -> Generator[tuple[InventoryRecord | None, list[DataQualityIssue]], None, None]:
     with open(path, newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
         mapping = detect_schema(reader.fieldnames or [])
         for line_number, row in enumerate(reader, start=2):
+            raw_sku = row.get(mapping.sku)
+            if raw_sku is None or not raw_sku.strip():
+                continue
+
+            missing = [
+                f
+                for f in [
+                    mapping.name,
+                    mapping.quantity,
+                    mapping.location,
+                    mapping.counted_date,
+                ]
+                if row.get(f) is None
+            ]
+            if missing:
+                yield (
+                    None,
+                    [
+                        DataQualityIssue(
+                            source,
+                            line_number,
+                            "row",
+                            f"missing fields: {', '.join(missing)}",
+                            str({k: v for k, v in row.items() if v is not None}),
+                            "row skipped",
+                        )
+                    ],
+                )
+                continue
+
             record, issues = _parse_row(row, mapping, source, line_number)
             yield record, issues
 
@@ -78,7 +108,8 @@ def load_inventory(
 
     for record, issues in stream_records(path, source):
         all_issues.extend(issues)
-        index.setdefault(record.sku, []).append(record)
+        if record is not None:
+            index.setdefault(record.sku, []).append(record)
 
     for sku, records in index.items():
         if len(records) > 1:
